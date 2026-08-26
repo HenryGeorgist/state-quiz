@@ -1,0 +1,18 @@
+{
+  "name": "state-quiz (Vite + React + @usace/groundwork-geo)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm install",
+  "forwardPorts": [5173],
+  "portsAttributes": [
+    { "port": 5173, "label": "Vite dev server", "visibility": "public" }
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode"],
+      "settings": {
+        "files.watcherExclude": { "**/node_modules/**": true },
+        "editor.tabSize": 2
+      }
+    }
+  }
+}
