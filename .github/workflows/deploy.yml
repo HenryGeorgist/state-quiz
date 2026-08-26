@@ -1,0 +1,44 @@
+name: Deploy State Quiz to GitHub Pages
+
+# Trigger the deployment automation pipeline on every push event to the main branch
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # Allows manual trigger testing buttons inside your Actions UI tab
+
+# Explicit security token scopes needed by the deployment runner image
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Pull the application code files into the build environment runner
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js on the clean Linux machine container
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      # 3. Clean download pinned module dependency packages
+      - name: Install Dependencies
+        run: npm ci
+
+      # 4. Compile the React + Vite static bundle files into the /dist directory path
+      - name: Build Project Build Chunk
+        run: npm run build
+
+      # 5. Push the compiled asset /dist folder up into the live hosting target branch
+      - name: Deploy static assets to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages # Target destination branch for hosting calculations
+          folder: dist     # Vite's native compiled folder output path
+          token: ${{ secrets.GITHUB_TOKEN }} # Seamless automation security context pass
